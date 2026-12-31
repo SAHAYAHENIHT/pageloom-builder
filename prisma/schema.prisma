@@ -1,4 +1,4 @@
-// Folio's database. Plans and limits come from Clerk, never from here.
+// Pageloom's database. Plans and limits come from Clerk, never from here.
 
 generator client {
   provider = "prisma-client"

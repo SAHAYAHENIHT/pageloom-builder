@@ -17,7 +17,7 @@ export function AuthShell({ children, navEnd }: { children: ReactNode; navEnd?: 
         <div className="moon top-[110px] right-[18%] max-[900px]:top-[80px] max-[900px]:right-6 max-[900px]:size-7" />
       </div>
       <div className="relative z-[2] mx-auto flex w-full max-w-[1140px] items-center px-7 py-[22px] max-[900px]:px-5">
-        <Link href="/" aria-label="Folio home">
+        <Link href="/" aria-label="Pageloom home">
           <Logo />
         </Link>
         {navEnd ? <div className="ml-auto flex items-center">{navEnd}</div> : null}

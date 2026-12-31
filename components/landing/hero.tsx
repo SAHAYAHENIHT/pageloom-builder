@@ -23,7 +23,7 @@ export function Hero() {
       </div>
       <div className="mx-auto max-w-[1140px] px-7 max-[900px]:px-5">
         <nav aria-label="Main" className="relative z-[2] flex items-center gap-7 py-[22px]">
-          <Link href="/" aria-label="Folio home">
+          <Link href="/" aria-label="Pageloom home">
             <Logo />
           </Link>
           <div className="flex gap-1 max-[900px]:hidden">

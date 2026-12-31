@@ -10,7 +10,7 @@ export function notFoundPage(slug: string): string {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
-<title>Nothing here yet · Folio</title>
+<title>Nothing here yet · Pageloom</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,wght@0,400;1,400&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -28,7 +28,7 @@ a:focus-visible{outline:2px solid #D6F76B;outline-offset:3px}
 <main>
 <h1>Nothing here <em>yet.</em></h1>
 <p>No page is published at <code>/s/${name}</code>. It may have moved, or been taken offline.</p>
-<a href="/">Make your own page with Folio</a>
+<a href="/">Make your own page with Pageloom</a>
 </main>
 </body>
 </html>

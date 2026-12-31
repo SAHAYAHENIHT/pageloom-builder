@@ -9,7 +9,7 @@ import { notFoundPage } from "@/lib/site/not-found-page";
 /**
  * A published page. Plain HTML from the published version, rendered at publish
  * time: no Next.js runtime, no PostHog, no Clerk in the page (the proxy skips /s/).
- * Free users' pages get the "Made with Folio" badge, checked against Clerk on
+ * Free users' pages get the "Made with Pageloom" badge, checked against Clerk on
  * our server (cached for about a minute).
  */
 export async function GET(request: Request, { params }: RouteContext<"/s/[slug]">) {

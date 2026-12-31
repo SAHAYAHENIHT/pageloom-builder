@@ -92,7 +92,7 @@ export async function trackServer<E extends EventName>(
   }
 }
 
-/** Every feature flag Folio reads. Nothing reads a flag by typing its key somewhere else. */
+/** Every feature flag Pageloom reads. Nothing reads a flag by typing its key somewhere else. */
 export const FLAGS = {
   /** On for everyone; the payload is the Free plan's AI edits a month. */
   freeAiAllowance: "free-ai-allowance",

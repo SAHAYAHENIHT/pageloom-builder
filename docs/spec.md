@@ -1,6 +1,6 @@
-# Folio spec
+# Pageloom spec
 
-Folio turns a resume or a few lines about yourself into a designed one-page portfolio. An AI writes it live, section by section; you edit it by hand or by asking; one click publishes it at `/s/your-name`.
+Pageloom turns a resume or a few lines about yourself into a designed one-page portfolio. An AI writes it live, section by section; you edit it by hand or by asking; one click publishes it at `/s/your-name`.
 
 Visual source of truth: `docs/prototype/index.html` (landing) and `docs/prototype/editor.html` (editor).
 
@@ -28,7 +28,7 @@ Developers, designers and students who need a good portfolio today, not after a 
 
 **Images.** Profile photo and project images uploaded to our Vercel Blob store. Images only, up to 4 MB. Templates use free stock photos linked directly from Unsplash (Pexels is allowed too); the user replaces them with their own.
 
-**Publishing.** Publish copies the draft into the published version at `/s/[slug]`. Published pages are rendered on the server from the published version only and load no JavaScript except a tiny view counter. Draft edits don't go live until the next publish. Free pages show a "Made with Folio" badge.
+**Publishing.** Publish copies the draft into the published version at `/s/[slug]`. Published pages are rendered on the server from the published version only and load no JavaScript except a tiny view counter. Draft edits don't go live until the next publish. Free pages show a "Made with Pageloom" badge.
 
 **Dashboard** (`/dashboard`). The user's sites, each with status, views over the last 30 days (7 on Free) and top sources.
 
@@ -39,7 +39,7 @@ Developers, designers and students who need a good portfolio today, not after a 
 | | Free | Pro, $9/month |
 |---|---|---|
 | AI edits per month | 10 | 200 |
-| "Made with Folio" badge | yes | no |
+| "Made with Pageloom" badge | yes | no |
 | Visitor stats | last 7 days | full history, by source |
 
 An AI edit is any AI request: a first draft, a template fill, a chat edit, a restyle, an added section. Editing by hand is always free and unlimited. When the edits run out, a paywall replaces the AI action.
@@ -61,7 +61,7 @@ A site is:
 
 ## Analytics
 
-All events are defined in one typed file (`lib/analytics/events.ts`) with a browser helper and a server helper. Nothing sends an event by typing its name elsewhere. Every event carries `environment` (`dev` or `prod`) and `simulated` (true for `+clerk_test` accounts and AI users). AI users open any page with `?swarm=<persona type>`: a `folio_swarm` cookie remembers it for 30 days, and every event from that browser, from the browser or our server, before or after sign-up, published-site views included, is simulated and carries `persona_type`.
+All events are defined in one typed file (`lib/analytics/events.ts`) with a browser helper and a server helper. Nothing sends an event by typing its name elsewhere. Every event carries `environment` (`dev` or `prod`) and `simulated` (true for `+clerk_test` accounts and AI users). AI users open any page with `?swarm=<persona type>`: a `pageloom_swarm` cookie remembers it for 30 days, and every event from that browser, from the browser or our server, before or after sign-up, published-site views included, is simulated and carries `persona_type`.
 
 **Funnel:** `prompt_submitted` → `signed_up` → `site_generated` → `site_edited` → `site_published`.
 

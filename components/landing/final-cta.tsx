@@ -45,10 +45,10 @@ export function FinalCta() {
           </span>
         </div>
         <div className="relative z-[2] mt-[120px] flex flex-wrap items-center gap-5 border-t border-white/8 pt-6 pb-[30px] text-left text-[13px] text-moon/55">
-          <Link href="/" aria-label="Folio home" className="text-moon">
+          <Link href="/" aria-label="Pageloom home" className="text-moon">
             <Logo size={20} />
           </Link>
-          <span>© 2026 Folio</span>
+          <span>© 2026 Pageloom</span>
           <nav aria-label="Footer" className="ml-auto flex flex-wrap gap-4">
             <a href="#features" className="no-underline hover:text-moon">
               Features

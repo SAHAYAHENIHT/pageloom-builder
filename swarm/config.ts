@@ -49,7 +49,7 @@ export const MAX_SNAPSHOT_CHARS = 24_000;
 export const DEFAULT_CONCURRENCY = 3;
 
 /** Every AI user's email starts with this, so the cleanup script finds only them. */
-export const EMAIL_PREFIX = "folio-swarm+clerk_test_";
+export const EMAIL_PREFIX = "pageloom-swarm+clerk_test_";
 
 /** Clerk's test values: the code for any `+clerk_test` email, and Stripe's test card. */
 export const TEST_CODE = "424242";

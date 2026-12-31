@@ -126,7 +126,7 @@ export function cleanSectionHtml(wrapper: Element): string {
   for (const el of [copy, ...copy.querySelectorAll("*")]) {
     el.removeAttribute("contenteditable");
     el.removeAttribute("spellcheck");
-    for (const name of el.getAttributeNames()) if (name.startsWith("data-folio")) el.removeAttribute(name);
+    for (const name of el.getAttributeNames()) if (name.startsWith("data-pageloom")) el.removeAttribute(name);
   }
   return copy.innerHTML;
 }
@@ -224,12 +224,12 @@ export function linkFromInput(value: string): string {
 export const EDITOR_CSS = `
 [data-section]{cursor:default}
 [data-section] a{cursor:pointer}
-[data-folio-hover]:not([data-folio-selected]){outline:calc(1.5px / var(--folio-z,1)) solid rgb(71 224 123 / .7);outline-offset:calc(-1px / var(--folio-z,1))}
-[data-folio-selected]{outline:calc(2px / var(--folio-z,1)) solid #47e07b;outline-offset:calc(2px / var(--folio-z,1))}
-[contenteditable]{outline:calc(2px / var(--folio-z,1)) dashed #47e07b!important;outline-offset:calc(3px / var(--folio-z,1));cursor:text!important}
-[data-folio-flash]{animation:folio-flash 1.2s ease-out}
-@keyframes folio-flash{from{box-shadow:0 0 0 calc(5px / var(--folio-z,1)) rgb(71 224 123 / .85)}to{box-shadow:0 0 0 calc(5px / var(--folio-z,1)) rgb(71 224 123 / 0)}}
-@media (prefers-reduced-motion:reduce){[data-folio-flash]{animation:none}}
+[data-pageloom-hover]:not([data-pageloom-selected]){outline:calc(1.5px / var(--pageloom-z,1)) solid rgb(71 224 123 / .7);outline-offset:calc(-1px / var(--pageloom-z,1))}
+[data-pageloom-selected]{outline:calc(2px / var(--pageloom-z,1)) solid #47e07b;outline-offset:calc(2px / var(--pageloom-z,1))}
+[contenteditable]{outline:calc(2px / var(--pageloom-z,1)) dashed #47e07b!important;outline-offset:calc(3px / var(--pageloom-z,1));cursor:text!important}
+[data-pageloom-flash]{animation:pageloom-flash 1.2s ease-out}
+@keyframes pageloom-flash{from{box-shadow:0 0 0 calc(5px / var(--pageloom-z,1)) rgb(71 224 123 / .85)}to{box-shadow:0 0 0 calc(5px / var(--pageloom-z,1)) rgb(71 224 123 / 0)}}
+@media (prefers-reduced-motion:reduce){[data-pageloom-flash]{animation:none}}
 `;
 
 /** The HTML of one element of a section, for a chat edit about just that element. */

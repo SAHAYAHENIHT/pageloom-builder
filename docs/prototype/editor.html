@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folio prototype · Editor</title>
+<title>Pageloom prototype · Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
@@ -152,7 +152,7 @@ a.nd{color:inherit;text-decoration:none}
 <div class="app">
   <header class="top">
     <a class="logo" href="index.html" title="Back to the landing page" aria-label="Back to the landing page"><i></i></a>
-    <div class="site-id"><b id="site-name">Maya Okafor</b><span id="site-status">maya.folio.site · Draft</span></div>
+    <div class="site-id"><b id="site-name">Maya Okafor</b><span id="site-status">maya.pageloom.site · Draft</span></div>
     <span class="grow"></span>
     <div class="devs" role="group" aria-label="Preview size">
       <button data-dev="desktop" class="on" aria-label="Desktop preview" title="Desktop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></button>
@@ -186,9 +186,9 @@ a.nd{color:inherit;text-decoration:none}
   </div>
 </div>
 <script>
-/* Folio prototype: shared state across pages + shared dialogs (publish/share, upgrade/checkout), toast and page switcher. */
+/* Pageloom prototype: shared state across pages + shared dialogs (publish/share, upgrade/checkout), toast and page switcher. */
 (function(){
-const KEY='folio_editor_v1';
+const KEY='pageloom_editor_v1';
 const DEF={
   user:{name:'Maya Okafor',email:'maya@okafor.dev'},
   plan:'free',credits:10,
@@ -204,7 +204,7 @@ window.Store={
   site(p){return this.set({site:{...mem.site,...p}})},
   reset(){mem=copy(DEF);try{localStorage.removeItem(KEY)}catch(e){}},
   limit:()=>mem.plan==='pro'?200:10,
-  host:()=>`folio.site/${mem.site.name}`
+  host:()=>`pageloom.site/${mem.site.name}`
 };
 
 const css=`
@@ -326,25 +326,25 @@ window.FZ={
     const finish=()=>{Store.set({published:Store.get().draft});Store.site({status:'live',publishedAt:Date.now()});toast('Published');onDone&&onDone();const m=modal(shareHTML(true));wireShare(m)};
     if(s.site.status==='live'){finish();return}
     const m=modal(`<h2>Claim your link</h2><p class="fz-sub">This is where people will find you. You can change it later in settings.</p>
-      <div class="fz-row"><div class="fz-affix"><span style="border-left:0;border-right:1px solid rgba(255,255,255,.08)">folio.site/</span><input class="fz-in" id="fz-slug" value="${esc(s.site.name)}" aria-label="Your link name" autocomplete="off"></div></div>
+      <div class="fz-row"><div class="fz-affix"><span style="border-left:0;border-right:1px solid rgba(255,255,255,.08)">pageloom.site/</span><input class="fz-in" id="fz-slug" value="${esc(s.site.name)}" aria-label="Your link name" autocomplete="off"></div></div>
       <p class="fz-help" id="fz-avail"></p>
       <div style="margin-top:22px"><button class="fz-btn lime block" id="fz-go">Publish my portfolio</button></div>`);
     const inp=m.body.querySelector('#fz-slug'),av=m.body.querySelector('#fz-avail'),go=m.body.querySelector('#fz-go');
-    const check=()=>{const v=slug(inp.value);inp.value=v;const ok=v.length>=3&&!TAKEN.includes(v);av.innerHTML=v.length<3?'<span class="fz-bad">Use at least 3 letters or numbers.</span>':ok?`<span class="fz-ok">folio.site/${v} is available.</span>`:`<span class="fz-bad">folio.site/${v} is taken. Try another.</span>`;go.disabled=!ok;go.style.opacity=ok?1:.5;return ok};
+    const check=()=>{const v=slug(inp.value);inp.value=v;const ok=v.length>=3&&!TAKEN.includes(v);av.innerHTML=v.length<3?'<span class="fz-bad">Use at least 3 letters or numbers.</span>':ok?`<span class="fz-ok">pageloom.site/${v} is available.</span>`:`<span class="fz-bad">pageloom.site/${v} is taken. Try another.</span>`;go.disabled=!ok;go.style.opacity=ok?1:.5;return ok};
     inp.addEventListener('input',check);check();
     go.onclick=()=>{if(!check())return;Store.site({name:inp.value});m.close();finish()};
   },
   upgrade(reason,onDone){
     const s=Store.get();
     if(s.plan==='pro'){toast('You’re already on Pro');return}
-    const why={credits:'You’ve used all 10 AI edits this month. Pro gives you 200.',domain:'Connect your own domain, like maya.dev.',views:'See exactly where your views come from: LinkedIn, GitHub, Instagram, your resume.',badge:'Remove the “Made with Folio” badge.',template:'Unlock premium templates.'}[reason]||'Your own domain, more AI help, and see who’s looking.';
+    const why={credits:'You’ve used all 10 AI edits this month. Pro gives you 200.',domain:'Connect your own domain, like maya.dev.',views:'See exactly where your views come from: LinkedIn, GitHub, Instagram, your resume.',badge:'Remove the “Made with Pageloom” badge.',template:'Unlock premium templates.'}[reason]||'Your own domain, more AI help, and see who’s looking.';
     const m=modal(`<div id="fz-step"></div>`);const box=m.body.querySelector('#fz-step');
     const plans=()=>{box.innerHTML=`<h2>Upgrade to <em>Pro</em></h2><p class="fz-sub">${esc(why)}</p>
-      <div class="fz-plans"><div class="fz-plan"><b>Free</b><span class="fz-tag">Current</span><div class="pr">$0</div><ul><li>One portfolio</li><li>10 AI edits a month</li><li>7 days of visitor stats</li><li>Folio badge</li></ul></div>
+      <div class="fz-plans"><div class="fz-plan"><b>Free</b><span class="fz-tag">Current</span><div class="pr">$0</div><ul><li>One portfolio</li><li>10 AI edits a month</li><li>7 days of visitor stats</li><li>Pageloom badge</li></ul></div>
       <div class="fz-plan pro"><b>Pro</b><span class="fz-tag">Most popular</span><div class="pr">$9<small>a month</small></div><ul><li>200 AI edits a month</li><li>Full visitor history, by source</li><li>No badge</li></ul></div></div>
       <div style="margin-top:20px"><button class="fz-btn lime block" id="fz-next">Continue to checkout</button></div><p class="fz-secure">Cancel anytime.</p>`;box.querySelector('#fz-next').onclick=checkout};
-    const checkout=()=>{box.innerHTML=`<h2>Checkout</h2><p class="fz-sub">Folio Pro, billed monthly.</p>
-      <div class="fz-co"><div class="sum"><span>Folio Pro · monthly</span><b>$9.00</b></div>
+    const checkout=()=>{box.innerHTML=`<h2>Checkout</h2><p class="fz-sub">Pageloom Pro, billed monthly.</p>
+      <div class="fz-co"><div class="sum"><span>Pageloom Pro · monthly</span><b>$9.00</b></div>
       <label>Email<input class="fz-in" value="${esc(s.user.email)}"></label>
       <label>Card number<input class="fz-in" value="4242 4242 4242 4242" inputmode="numeric"></label>
       <div class="grid"><label>Expiry<input class="fz-in" value="04 / 29"></label><label>CVC<input class="fz-in" value="123"></label></div>
@@ -383,7 +383,7 @@ function pages(){
 
 </script>
 <script>
-/* Folio portfolio engine: content, theme, templates and the renderer (shared by every page). */
+/* Pageloom portfolio engine: content, theme, templates and the renderer (shared by every page). */
 
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -432,7 +432,7 @@ function ensureFont(name){
   if(!name||_fontsLoaded.has(name)||typeof document==='undefined')return;_fontsLoaded.add(name);
   const m=FONT_META[name]||['sans','400;700'],l=document.createElement('link');l.rel='stylesheet';
   l.href=m[2]==='fontshare'?`https://api.fontshare.com/v2/css?f[]=${name.toLowerCase().replace(/ /g,'-')}@${m[1].replace(/;/g,',')}&display=swap`:(m[3]==='ital'?`https://fonts.googleapis.com/css2?family=${name.replace(/ /g,'+')}:ital,wght@${[...m[1].split(';').map(w=>'0,'+w),...m[1].split(';').map(w=>'1,'+w)].join(';')}&display=swap`:`https://fonts.googleapis.com/css2?family=${name.replace(/ /g,'+')}:wght@${m[1]}&display=swap`);
-  l.onload=()=>{document.fonts&&document.fonts.ready.then(()=>{clearTimeout(ensureFont.t);ensureFont.t=setTimeout(()=>window.dispatchEvent(new Event('folio-fonts')),120)})};
+  l.onload=()=>{document.fonts&&document.fonts.ready.then(()=>{clearTimeout(ensureFont.t);ensureFont.t=setTimeout(()=>window.dispatchEvent(new Event('pageloom-fonts')),120)})};
   document.head.appendChild(l);
 }
 const FONT_STACK=new Proxy({},{get:(_,k)=>fontStack(k),ownKeys:()=>Object.keys(FONT_META),getOwnPropertyDescriptor:()=>({enumerable:true,configurable:true})});
@@ -468,7 +468,7 @@ function buildDoc(tpl){
   const plinks=(i,style)=>Bx('Project links',{direction:'row',gap:16,wrap:true},[Tx('View live','View live ↗',style,{link:`projects.${i}.url`}),Tx('Code','Code ↗',style,{link:`projects.${i}.repo`})]);
   const MAIL={link:'links.email',linkPrefix:'mailto:'};
   const tags=(i,style)=>(PR[i].tags||[]).map((t,k)=>Tb('Tag',`projects.${i}.tags.${k}`,style));
-  const footer=(style)=>Tx('Badge','Made with Folio',{fontSize:12,color:'muted',center:true,padding:[28,0,32,0],...style},{role:'footer',group:'footer'});
+  const footer=(style)=>Tx('Badge','Made with Pageloom',{fontSize:12,color:'muted',center:true,padding:[28,0,32,0],...style},{role:'footer',group:'footer'});
 
   if(tpl==='grid'){ /* Bento: light modular cards */
     const card=(extra={})=>({background:'surface',radius:26,padding:26,gap:14,borderWidth:1,borderColor:'line',...extra,m:{padding:22,...(extra.m||{})}});
@@ -822,7 +822,7 @@ function render(n,bp,pc){
 function appbar(active){
   const s=Store.get(),el=document.getElementById('appbar');if(!el)return;
   const ini=s.user.name.split(' ').map(w=>w[0]).join('').slice(0,2);
-  el.innerHTML=`<a class="logo" href="dashboard.html"><i></i>Folio</a>
+  el.innerHTML=`<a class="logo" href="dashboard.html"><i></i>Pageloom</a>
   <nav aria-label="App"><a href="dashboard.html" class="${active==='dash'?'on':''}">Dashboard</a><a href="editor.html">Editor</a><a href="site-settings.html" class="${active==='site'?'on':''}">Site settings</a><a href="billing.html" class="${active==='bill'?'on':''}">Billing</a></nav>
   <div class="right"><span class="credits"><i></i>${s.credits} AI edits left</span>${s.plan==='pro'?'<span class="pill pro">Pro</span>':'<button class="btn sm lime" id="ab-up">Upgrade</button>'}
   <div class="menu"><button id="ab-av" aria-label="Account menu" aria-haspopup="true"><span class="avatar">${FZ.esc(ini)}</span></button>
@@ -1096,11 +1096,11 @@ document.addEventListener('keydown',e=>{if(editing)return;const inField=/INPUT|T
   if((e.metaKey||e.ctrlKey)&&e.key==='z'&&!inField){e.preventDefault();undo()}
   if(e.key==='Escape')select(null)});
 window.addEventListener('resize',()=>renderCanvas());
-let _fr;window.addEventListener('folio-fonts',()=>{clearTimeout(_fr);_fr=setTimeout(renderCanvas,60)});
+let _fr;window.addEventListener('pageloom-fonts',()=>{clearTimeout(_fr);_fr=setTimeout(renderCanvas,60)});
 
 const Q=new URLSearchParams(location.search),st0=Store.get();
-const sp0=(()=>{try{return sessionStorage.getItem('folio_prompt')}catch(_){return null}})();
-if(Q.get('build')==='1'){try{sessionStorage.removeItem('folio_prompt')}catch(_){}Store.set({draft:null,published:null});Store.site({status:'draft'});liveBuild(sp0||st0.pendingPrompt||'')}
+const sp0=(()=>{try{return sessionStorage.getItem('pageloom_prompt')}catch(_){return null}})();
+if(Q.get('build')==='1'){try{sessionStorage.removeItem('pageloom_prompt')}catch(_){}Store.set({draft:null,published:null});Store.site({status:'draft'});liveBuild(sp0||st0.pendingPrompt||'')}
 else{
   if(Q.get('tpl')&&PRESET[Q.get('tpl')]){applyTemplate(Q.get('tpl'));T.accent=TPL_ACC[TPL];addMsg('ai',`This is the ${TEMPLATES[TPL][0]} template with sample content. Ask me to fill it from your resume, or click anything to change it.`);history.replaceState(null,'','editor.html')}
   else if(st0.draft){({DOC,C,T,TPL}=clone(st0.draft));addMsg('ai','Welcome back. Your portfolio is just as you left it.')}

@@ -23,7 +23,7 @@ export default async function PricingPage() {
         </div>
         <div className="mx-auto max-w-[1140px] px-7 max-[900px]:px-5">
           <nav aria-label="Main" className="relative z-[2] flex items-center gap-7 py-[22px]">
-            <Link href="/" aria-label="Folio home">
+            <Link href="/" aria-label="Pageloom home">
               <Logo />
             </Link>
             <div className="ml-auto flex items-center gap-1.5">
@@ -36,7 +36,7 @@ export default async function PricingPage() {
             </h1>
             <p className="m-0 text-[17px] text-moon/78">
               Free gives you {freeLimit} AI {freeLimit === 1 ? "edit" : "edits"} a month and {FREE_STATS_DAYS} days of visitor stats. Pro gives
-              you {AI_EDIT_LIMIT.pro} AI edits, your full visitor history by source, and no “Made with Folio” badge.
+              you {AI_EDIT_LIMIT.pro} AI edits, your full visitor history by source, and no “Made with Pageloom” badge.
               Editing by hand is always free.
             </p>
           </div>

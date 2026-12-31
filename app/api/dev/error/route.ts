@@ -6,5 +6,5 @@ export async function GET() {
   if (process.env.NODE_ENV === "production") notFound();
   // Render per request, so the error happens at request time and not during prerendering.
   await connection();
-  throw new Error("Folio test error from the server");
+  throw new Error("Pageloom test error from the server");
 }

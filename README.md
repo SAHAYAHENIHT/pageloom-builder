@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
   </div>
 
-  <h3 align="center">Folio | AI Website Builder</h3>
+  <h3 align="center">Pageloom | AI Website Builder</h3>
 </div>
 
 ## 📋 <a name="table">Table of Contents</a>
@@ -26,15 +26,15 @@
 
 ## <a name="introduction">✨ Introduction</a>
 
-Folio turns a resume, or a few lines about yourself, into a designed one-page website. You describe who you are and an AI agent writes the page live, section by section, right in front of you. Then you edit it by hand or just ask for changes, and one click publishes it at `/s/your-name`. Start from a blank prompt or pick one of three templates (a personal site, a product launch, a local business) and let the AI rewrite it for you.
+Pageloom turns a resume, or a few lines about yourself, into a designed one-page website. You describe who you are and an AI agent writes the page live, section by section, right in front of you. Then you edit it by hand or just ask for changes, and one click publishes it at `/s/your-name`. Start from a blank prompt or pick one of three templates (a personal site, a product launch, a local business) and let the AI rewrite it for you.
 
-Under the hood, Folio is built like a real product with paying users. The editor and the AI change a site through the same small set of functions, and every change is cleaned before it's saved, so published pages never run untrusted code. Plans and limits come from Clerk Billing, every AI call is traced in PostHog with its tokens and cost, and a feature flag, an experiment and a survey decide how the product grows.
+Under the hood, Pageloom is built like a real product with paying users. The editor and the AI change a site through the same small set of functions, and every change is cleaned before it's saved, so published pages never run untrusted code. Plans and limits come from Clerk Billing, every AI call is traced in PostHog with its tokens and cost, and a feature flag, an experiment and a survey decide how the product grows.
 
 The repo also ships an AI-user runner: AI agents that sign up, build, publish and pay (or don't) on the live site in real browsers, so you can see how the product behaves before real users arrive.
 
 ## <a name="tech-stack">⚙️ Tech Stack</a>
 
-- **[Next.js](https://nextjs.org)** is a full-stack React framework. Folio uses the App Router, Server Actions, Cache Components and route handlers that stream the AI build into the editor. Published pages are rendered on the server and load no JavaScript except a tiny view counter.
+- **[Next.js](https://nextjs.org)** is a full-stack React framework. Pageloom uses the App Router, Server Actions, Cache Components and route handlers that stream the AI build into the editor. Published pages are rendered on the server and load no JavaScript except a tiny view counter.
 
 - **[TypeScript](https://www.typescriptlang.org)** is a typed superset of JavaScript. It keeps the whole app in strict mode, from the site format to every analytics event.
 
@@ -95,8 +95,8 @@ Make sure you have the following installed on your machine:
 **Cloning the Repository**
 
 ```bash
-git clone https://github.com/SAHAYAHENIHT/folio-builder.git
-cd folio-builder
+git clone https://github.com/SAHAYAHENIHT/pageloom-builder.git
+cd pageloom-builder
 ```
 
 **Installation**

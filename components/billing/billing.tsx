@@ -98,7 +98,7 @@ function why(reason: PaywallReason, freeLimit: number): string {
     case "ai_limit":
       return `You’ve used all ${freeLimit} AI ${freeLimit === 1 ? "edit" : "edits"} this month. Pro gives you ${AI_EDIT_LIMIT.pro}.`;
     case "badge":
-      return "Remove the “Made with Folio” badge from your published page.";
+      return "Remove the “Made with Pageloom” badge from your published page.";
     case "stats":
       return `See every visit since you published, not just the last ${FREE_STATS_DAYS} days.`;
   }
@@ -149,7 +149,7 @@ function Paywall({
       <p className="mb-5 text-[#8ca393]">{why(reason, freeLimit)}</p>
 
       <div className="grid grid-cols-2 gap-3 max-[640px]:grid-cols-1">
-        <Plan name="Free" tag="Current" price="$0" items={[`${freeLimit} AI ${freeLimit === 1 ? "edit" : "edits"} a month`, `${FREE_STATS_DAYS} days of visitor stats`, "Folio badge"]} />
+        <Plan name="Free" tag="Current" price="$0" items={[`${freeLimit} AI ${freeLimit === 1 ? "edit" : "edits"} a month`, `${FREE_STATS_DAYS} days of visitor stats`, "Pageloom badge"]} />
         <Plan
           pro
           name="Pro"

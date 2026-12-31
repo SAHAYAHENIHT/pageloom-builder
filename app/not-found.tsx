@@ -21,7 +21,7 @@ export default function NotFound() {
             Your sites
           </Link>
           <Link href="/" className="pill pill-ghost">
-            Folio home
+            Pageloom home
           </Link>
         </div>
       </div>

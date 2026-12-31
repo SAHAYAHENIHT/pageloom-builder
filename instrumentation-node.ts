@@ -22,7 +22,7 @@ export function registerPostHogLogs() {
   // Take the logger from this provider, not from the global `logs` API.
   const loggerProvider = new LoggerProvider({
     resource: resourceFromAttributes({
-      "service.name": "folio",
+      "service.name": "pageloom",
       "deployment.environment": process.env.NODE_ENV ?? "development",
     }),
     processors: [
@@ -38,11 +38,11 @@ export function registerPostHogLogs() {
     ],
   });
 
-  const logger = loggerProvider.getLogger("folio-posthog-logs");
+  const logger = loggerProvider.getLogger("pageloom-posthog-logs");
 
   // Emit and move on: the batch processor sends in the background.
   logger.emit({
-    body: "folio server started",
+    body: "pageloom server started",
     severityNumber: SeverityNumber.INFO,
     severityText: "INFO",
     attributes: {

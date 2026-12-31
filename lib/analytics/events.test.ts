@@ -31,19 +31,19 @@ describe("parsePersonaType", () => {
 
 describe("personaTypeFromCookies", () => {
   it("finds the swarm cookie among others", () => {
-    expect(personaTypeFromCookies("a=1; folio_swarm=job-seeker; b=2")).toBe("job-seeker");
+    expect(personaTypeFromCookies("a=1; pageloom_swarm=job-seeker; b=2")).toBe("job-seeker");
   });
 
   it("ignores a missing or invalid cookie", () => {
     expect(personaTypeFromCookies("a=1")).toBeNull();
-    expect(personaTypeFromCookies("folio_swarm=%3Cx%3E")).toBeNull();
+    expect(personaTypeFromCookies("pageloom_swarm=%3Cx%3E")).toBeNull();
     expect(personaTypeFromCookies(null)).toBeNull();
   });
 });
 
 describe("swarmCookieHeader", () => {
   it("is readable by the browser and Secure only on https", () => {
-    expect(swarmCookieHeader("founder", true)).toBe("folio_swarm=founder; Path=/; Max-Age=2592000; SameSite=Lax; Secure");
+    expect(swarmCookieHeader("founder", true)).toBe("pageloom_swarm=founder; Path=/; Max-Age=2592000; SameSite=Lax; Secure");
     expect(swarmCookieHeader("founder", false)).not.toContain("Secure");
     expect(swarmCookieHeader("founder", true)).not.toContain("HttpOnly");
   });

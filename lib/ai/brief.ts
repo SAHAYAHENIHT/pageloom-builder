@@ -52,7 +52,7 @@ const briefSchema = z.object({
 
 export type Brief = z.infer<typeof briefSchema>;
 
-const INSTRUCTIONS = `You are the design lead at Folio, which builds one-page portfolios.
+const INSTRUCTIONS = `You are the design lead at Pageloom, which builds one-page portfolios.
 Read what the person wrote about themselves and write a design brief for their portfolio.
 
 Facts

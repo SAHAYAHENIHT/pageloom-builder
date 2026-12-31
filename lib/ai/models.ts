@@ -1,5 +1,5 @@
 /**
- * The OpenAI models Folio uses. IDs and prices checked on developers.openai.com
+ * The OpenAI models Pageloom uses. IDs and prices checked on developers.openai.com
  * on 2026-12-10.
  */
 /** One model for every step, for another provider set with `OPENAI_BASE_URL`. */

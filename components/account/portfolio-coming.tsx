@@ -35,7 +35,7 @@ export function PortfolioComing() {
       ) : prompt ? (
         <>
           <p className="mx-auto m-0 max-w-[32em] text-[17px] text-moon/78" role="status">
-            Opening the editor. Folio will design and write it from what you told us.
+            Opening the editor. Pageloom will design and write it from what you told us.
           </p>
           <figure className={`${glass} mt-9 px-6 py-5 text-left`}>
             <figcaption className="mb-2 text-[12.5px] font-semibold tracking-[0.08em] text-leaf/80 uppercase">

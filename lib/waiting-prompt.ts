@@ -4,7 +4,7 @@
  * with the template they picked, if any.
  */
 
-const KEY = "folio:waiting-prompt";
+const KEY = "pageloom:waiting-prompt";
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 type Stored = { prompt: string; savedAt: number; template?: string };

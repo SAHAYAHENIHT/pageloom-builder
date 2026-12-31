@@ -3,7 +3,7 @@ export default function Loading() {
   return (
     <div className="min-h-dvh bg-ed-bg text-ed-ink">
       <div className="flex h-14 items-center gap-3 border-b border-white/8 bg-[linear-gradient(180deg,#030c06,#071a0e)] px-5">
-        <i className="folio-mark" />
+        <i className="pageloom-mark" />
       </div>
       <div className="mx-auto w-full max-w-[1140px] px-7 pt-12 max-[640px]:px-4">
         <div className="h-10 w-48 animate-pulse rounded-lg bg-white/8" />

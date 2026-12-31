@@ -264,7 +264,7 @@ function Settings({ site, siteId, live, onMode, onPageInfo, onLive, onToast }: P
       </div>
 
       <div className="mt-6 border-t border-white/8 pt-5">
-        <h4 className="mb-1 text-sm font-semibold">“Made with Folio” badge</h4>
+        <h4 className="mb-1 text-sm font-semibold">“Made with Pageloom” badge</h4>
         {pro ? (
           <p className="text-[13px] text-ed-muted">Your published page has no badge. You’re on Pro.</p>
         ) : (

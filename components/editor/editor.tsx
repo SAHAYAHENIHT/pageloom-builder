@@ -400,7 +400,7 @@ export function Editor({ siteId: givenSiteId, initialSite, initialCss, status, s
     <div className="grid h-dvh grid-rows-[56px_minmax(0,1fr)] overflow-hidden bg-ed-bg text-[13.5px] leading-[1.45] text-ed-ink [color-scheme:dark]">
       <header className="flex min-w-0 items-center gap-3 border-b border-white/8 bg-[linear-gradient(180deg,#030c06,#071a0e)] px-3.5 max-[640px]:gap-2 max-[640px]:px-2.5">
         <Link href="/dashboard" aria-label="Your sites" title="Your sites" className="flex flex-none">
-          <i className="folio-mark" />
+          <i className="pageloom-mark" />
         </Link>
         <div className="flex min-w-0 flex-col border-l border-white/13 pl-3 leading-[1.2] max-[480px]:hidden">
           <b className="truncate text-[13.5px]">{site.page.name}</b>

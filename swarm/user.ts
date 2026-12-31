@@ -153,7 +153,7 @@ export async function runUser(params: {
       // A plain request, so checking doesn't count as a view: the view counter only runs in a browser.
       const response = await fetch(url).catch(() => null);
       const html = response?.ok ? await response.text() : "";
-      report.verified.published.push({ siteId: site.id, slug: site.slug!, url, opens: !!response?.ok && html.includes('name="folio-site"') });
+      report.verified.published.push({ siteId: site.id, slug: site.slug!, url, opens: !!response?.ok && html.includes('name="pageloom-site"') });
     }
   }
 
@@ -197,7 +197,7 @@ async function summarize(report: UserReport, budget: Budget): Promise<string> {
     budget,
     userKey: report.key,
     instructions:
-      "Write 2 or 3 plain sentences in the first person, as this person: what you tried on Folio and why you stopped. Stick to the checked facts; where your belief differs from them, say what the check found.",
+      "Write 2 or 3 plain sentences in the first person, as this person: what you tried on Pageloom and why you stopped. Stick to the checked facts; where your belief differs from them, say what the check found.",
     text: `Person: ${report.persona.name} (${report.persona.persona_type}). ${report.persona.goal}\n${sessions}\nChecked facts: ${facts}`,
     schema: summarySchema,
     name: "report",

@@ -43,7 +43,7 @@ export function Faq() {
             </span>
             <h3 className="mt-0 mb-1 font-serif text-[22px] font-medium">Still stuck?</h3>
             <p className="mt-0 mb-[18px] text-sm text-muted">We answer every message, usually within a day.</p>
-            <a className="pill pill-green" href="mailto:support@folio.site">
+            <a className="pill pill-green" href="mailto:support@pageloom.site">
               Contact support
             </a>
           </div>

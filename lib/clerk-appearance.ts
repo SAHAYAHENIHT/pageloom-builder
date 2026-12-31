@@ -5,7 +5,7 @@ import type { ClerkProvider } from "@clerk/nextjs";
 type Appearance = NonNullable<ComponentProps<typeof ClerkProvider>["appearance"]>;
 
 /**
- * Clerk's components in Folio's look: the prototype's greens, Geist, soft corners
+ * Clerk's components in Pageloom's look: the prototype's greens, Geist, soft corners
  * and pill buttons. Hex values, not CSS variables, because Clerk mixes them with
  * `color-mix()` for hover and border shades.
  */

@@ -3,7 +3,7 @@ export default function Loading() {
   return (
     <div className="grid h-dvh grid-rows-[56px_minmax(0,1fr)] overflow-hidden bg-ed-bg text-ed-ink">
       <div className="flex items-center gap-3 border-b border-white/8 bg-[linear-gradient(180deg,#030c06,#071a0e)] px-3.5">
-        <i className="folio-mark" />
+        <i className="pageloom-mark" />
         <span className="h-3.5 w-28 animate-pulse rounded bg-white/8" />
       </div>
       <div className="grid min-h-0 grid-cols-[340px_minmax(0,1fr)_300px] max-[1100px]:grid-cols-[minmax(0,1fr)]">

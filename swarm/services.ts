@@ -27,7 +27,7 @@ export async function listSwarmUsers(runId?: string): Promise<ClerkUser[]> {
   const prefix = runId ? `${EMAIL_PREFIX}${runId}_` : EMAIL_PREFIX;
   const found: ClerkUser[] = [];
   for (let offset = 0; ; offset += 100) {
-    const response = await fetch(`${CLERK}/users?query=${encodeURIComponent("folio-swarm")}&limit=100&offset=${offset}`, { headers: clerkHeaders() });
+    const response = await fetch(`${CLERK}/users?query=${encodeURIComponent("pageloom-swarm")}&limit=100&offset=${offset}`, { headers: clerkHeaders() });
     if (!response.ok) throw new Error(`Clerk answered ${response.status} when listing users.`);
     const page = ((await response.json()) as ClerkUserJson[]).map(toUser);
     found.push(...page.filter((u) => u.email.toLowerCase().startsWith(prefix)));

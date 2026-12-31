@@ -138,7 +138,7 @@ function ShareArt() {
   return (
     <div className="grid justify-items-center gap-2.5">
       <div className={`flex items-center gap-2.5 rounded-full border border-line bg-white py-[7px] pr-2 pl-3.5 text-[13px] ${shadowSm}`}>
-        folio.site/maya
+        pageloom.site/maya
         <Link href="/sign-up" className="pill pill-green px-3 py-1.5 text-xs">
           Publish
         </Link>

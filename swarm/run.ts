@@ -11,7 +11,7 @@ import { checkPilot, type PilotCheck } from "./pilot.ts";
 import { closeDatabase } from "./services.ts";
 import { runUser, type UserReport } from "./user.ts";
 
-const HELP = `AI users on Folio, each a real browser driven by the fast OpenAI model.
+const HELP = `AI users on Pageloom, each a real browser driven by the fast OpenAI model.
 
   pnpm swarm --pilot                 5 users, then check PostHog and report the cost per user
   pnpm swarm --users 20              20 users (at most ${MAX_USERS}, SWARM_MAX_USERS)

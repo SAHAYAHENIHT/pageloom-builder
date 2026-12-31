@@ -172,8 +172,8 @@ export function Canvas({ site, css, device, preview, flash, selection, onSelect,
   const markSelection = useEffectEvent(() => {
     const doc = docRef.current;
     if (!doc) return;
-    doc.querySelectorAll("[data-folio-selected]").forEach((el) => el.removeAttribute("data-folio-selected"));
-    if (!preview) selectedElement()?.setAttribute("data-folio-selected", "");
+    doc.querySelectorAll("[data-pageloom-selected]").forEach((el) => el.removeAttribute("data-pageloom-selected"));
+    if (!preview) selectedElement()?.setAttribute("data-pageloom-selected", "");
     requestAnimationFrame(() => measure());
   });
 
@@ -385,23 +385,23 @@ export function Canvas({ site, css, device, preview, flash, selection, onSelect,
     if (!doc) return;
     const target = event.target as Element | null;
     const hit = !preview && target ? selectableAt(target, event.clientX, event.clientY) : null;
-    doc.querySelectorAll("[data-folio-hover]").forEach((el) => {
-      if (el !== hit?.element) el.removeAttribute("data-folio-hover");
+    doc.querySelectorAll("[data-pageloom-hover]").forEach((el) => {
+      if (el !== hit?.element) el.removeAttribute("data-pageloom-hover");
     });
-    hit?.element.setAttribute("data-folio-hover", "");
+    hit?.element.setAttribute("data-pageloom-hover", "");
   });
 
   // ---- Wiring up the page ------------------------------------------------------------
 
   const attach = useEffectEvent(() => {
     const doc = frameRef.current?.contentDocument;
-    if (!doc || doc === docRef.current || !doc.getElementById("folio-main")) return;
+    if (!doc || doc === docRef.current || !doc.getElementById("pageloom-main")) return;
     docRef.current = doc;
     const style = doc.createElement("style");
-    style.id = "folio-editor";
+    style.id = "pageloom-editor";
     style.textContent = EDITOR_CSS;
     doc.head.append(style);
-    doc.documentElement.style.setProperty("--folio-z", String(scale));
+    doc.documentElement.style.setProperty("--pageloom-z", String(scale));
     doc.addEventListener("click", (e) => onPageClick(e));
     doc.addEventListener("dblclick", (e) => onPageDoubleClick(e));
     doc.addEventListener("keydown", (e) => onPageKey(e));
@@ -411,7 +411,7 @@ export function Canvas({ site, css, device, preview, flash, selection, onSelect,
     });
     doc.addEventListener("drop", (e) => onPageDrop(e));
     doc.documentElement.addEventListener("mouseleave", () =>
-      doc.querySelectorAll("[data-folio-hover]").forEach((el) => el.removeAttribute("data-folio-hover")),
+      doc.querySelectorAll("[data-pageloom-hover]").forEach((el) => el.removeAttribute("data-pageloom-hover")),
     );
     doc.defaultView?.addEventListener("scroll", () => measure(), { passive: true });
     doc.defaultView?.addEventListener("resize", () => measure());
@@ -444,18 +444,18 @@ export function Canvas({ site, css, device, preview, flash, selection, onSelect,
     if (!ready || !doc || editingRef.current) return;
     const last = rendered.current;
     if (last.theme !== site.theme) {
-      const fonts = doc.getElementById("folio-fonts");
+      const fonts = doc.getElementById("pageloom-fonts");
       const url = themeFontsUrl(site.theme);
       if (fonts && fonts.getAttribute("href") !== url) fonts.setAttribute("href", url);
-      const theme = doc.getElementById("folio-theme");
+      const theme = doc.getElementById("pageloom-theme");
       if (theme) theme.textContent = themeCss(site.theme);
     }
     if (last.css !== css) {
-      const style = doc.getElementById("folio-css");
+      const style = doc.getElementById("pageloom-css");
       if (style) style.textContent = styleText(css);
     }
     if (last.sections !== site.sections) {
-      const main = doc.getElementById("folio-main");
+      const main = doc.getElementById("pageloom-main");
       if (main) main.innerHTML = renderSections(site);
     }
     rendered.current = { sections: site.sections, theme: site.theme, css };
@@ -467,7 +467,7 @@ export function Canvas({ site, css, device, preview, flash, selection, onSelect,
   }, [selection, preview]);
 
   useEffect(() => {
-    docRef.current?.documentElement.style.setProperty("--folio-z", String(scale));
+    docRef.current?.documentElement.style.setProperty("--pageloom-z", String(scale));
     const frameId = requestAnimationFrame(() => measure());
     return () => cancelAnimationFrame(frameId);
   }, [scale, device, box]);
@@ -483,9 +483,9 @@ export function Canvas({ site, css, device, preview, flash, selection, onSelect,
     if (!ready || !doc || !flash) return;
     const wrapper = sectionWrapper(doc, flash.sectionId);
     if (!wrapper) return;
-    wrapper.setAttribute("data-folio-flash", "");
+    wrapper.setAttribute("data-pageloom-flash", "");
     wrapper.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    const timer = setTimeout(() => wrapper.removeAttribute("data-folio-flash"), 1300);
+    const timer = setTimeout(() => wrapper.removeAttribute("data-pageloom-flash"), 1300);
     return () => clearTimeout(timer);
   }, [ready, flash]);
 

@@ -1,4 +1,4 @@
-# Folio
+# Pageloom
 
 An AI portfolio builder. A user pastes a resume or describes themselves, an AI agent designs and writes a one-page portfolio section by section, the user edits it by hand or by asking, and one click publishes it.
 

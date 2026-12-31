@@ -52,7 +52,7 @@ export async function getViewStats(siteIds: string[], environment: "dev" | "prod
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       // We cache the numbers ourselves (above), so ask PostHog for fresh ones. Its own
       // cache would otherwise keep an empty answer from before the views were processed.
-      body: JSON.stringify({ query: { kind: "HogQLQuery", query }, name: "folio dashboard site views", refresh: "force_blocking" }),
+      body: JSON.stringify({ query: { kind: "HogQLQuery", query }, name: "pageloom dashboard site views", refresh: "force_blocking" }),
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) {

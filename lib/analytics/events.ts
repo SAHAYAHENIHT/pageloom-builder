@@ -1,5 +1,5 @@
 /**
- * Every analytics event Folio sends, and its properties.
+ * Every analytics event Pageloom sends, and its properties.
  *
  * This is the only place event names are written. Send events with `track()`
  * from `lib/analytics/client.ts` (browser) or `trackServer()` from
@@ -25,7 +25,7 @@ export type SiteStart = "prompt" | "template";
 export type EditKind = "text" | "style" | "theme" | "section" | "image" | "link" | "page";
 export type PaywallReason = "ai_limit" | "badge" | "stats";
 
-/** Events sent to the main "Folio" PostHog project. */
+/** Events sent to the main "Pageloom" PostHog project. */
 export type EventMap = {
   /** Funnel step 1: the landing page prompt box was submitted. */
   prompt_submitted: {
@@ -111,7 +111,7 @@ export function isSimulatedEmail(email: string | null | undefined): boolean {
  */
 export const SWARM_PARAM = "swarm";
 /** Not httpOnly: the browser reads it to mark its own events. It holds no secret. */
-export const SWARM_COOKIE = "folio_swarm";
+export const SWARM_COOKIE = "pageloom_swarm";
 const SWARM_COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 const PERSONA_TYPE = /^[a-z0-9][a-z0-9_-]{0,39}$/;
 

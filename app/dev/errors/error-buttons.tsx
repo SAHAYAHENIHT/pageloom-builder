@@ -14,7 +14,7 @@ export function ErrorButtons() {
           setStatus("Threw a browser error.");
           // Unhandled on purpose: posthog-js capture_exceptions picks it up.
           setTimeout(() => {
-            throw new Error("Folio test error from the browser");
+            throw new Error("Pageloom test error from the browser");
           });
         }}
       >

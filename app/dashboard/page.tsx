@@ -33,8 +33,8 @@ export default async function DashboardPage() {
       <div className="min-h-dvh bg-ed-bg text-[13.5px] leading-[1.45] text-ed-ink [color-scheme:dark]">
         <WaitingPromptRedirect />
         <header className="flex h-14 items-center gap-3 border-b border-white/8 bg-[linear-gradient(180deg,#030c06,#071a0e)] px-5 max-[640px]:px-3">
-          <Link href="/" aria-label="Folio home" title="Folio home" className="flex flex-none">
-            <i className="folio-mark" />
+          <Link href="/" aria-label="Pageloom home" title="Pageloom home" className="flex flex-none">
+            <i className="pageloom-mark" />
           </Link>
           <nav aria-label="App" className="border-l border-white/13 pl-3">
             <Link href="/dashboard" aria-current="page" className="font-semibold text-ed-ink no-underline">
@@ -65,7 +65,7 @@ export default async function DashboardPage() {
             <div className="mt-10 rounded-[18px] border border-dashed border-white/15 bg-white/[0.02] px-6 py-14 text-center">
               <h2 className="m-0 text-lg font-semibold">No sites yet</h2>
               <p className="mx-auto mt-2 mb-6 max-w-[30em] text-ed-muted">
-                Describe yourself, your product or your business, and Folio designs and writes the first draft.
+                Describe yourself, your product or your business, and Pageloom designs and writes the first draft.
               </p>
               <Link href="/new" className="inline-flex rounded-full bg-lime px-5 py-2.5 font-semibold text-ink no-underline hover:brightness-105">
                 Build your first site

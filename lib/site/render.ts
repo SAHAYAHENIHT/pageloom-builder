@@ -104,7 +104,7 @@ export function themeFontsUrl(theme: Theme): string {
 }
 
 /**
- * The document's parts carry ids (folio-fonts, folio-theme, folio-css, folio-main),
+ * The document's parts carry ids (pageloom-fonts, pageloom-theme, pageloom-css, pageloom-main),
  * so the editor can update them in place without reloading the page.
  */
 export function renderSiteDocument(site: Site, { css, imageHosts, viewCounter }: RenderOptions): string {
@@ -118,20 +118,20 @@ export function renderSiteDocument(site: Site, { css, imageHosts, viewCounter }:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="${contentSecurityPolicy(imageHosts ?? defaultImageHosts(), viewCounter?.script)}">
-${viewCounter ? `<meta name="folio-site" content="${escapeHtml(viewCounter.siteId)}">` : ""}
+${viewCounter ? `<meta name="pageloom-site" content="${escapeHtml(viewCounter.siteId)}">` : ""}
 <title>${escapeHtml(title)}</title>
 ${description ? `<meta name="description" content="${escapeHtml(description)}">` : ""}
 <meta property="og:title" content="${escapeHtml(title)}">
 ${description ? `<meta property="og:description" content="${escapeHtml(description)}">` : ""}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link id="folio-fonts" rel="stylesheet" href="${escapeHtml(themeFontsUrl(theme))}">
-<style id="folio-theme">${themeCss(theme)}</style>
-<style id="folio-css">${styleText(css)}</style>
+<link id="pageloom-fonts" rel="stylesheet" href="${escapeHtml(themeFontsUrl(theme))}">
+<style id="pageloom-theme">${themeCss(theme)}</style>
+<style id="pageloom-css">${styleText(css)}</style>
 <style>@layer base{${BASE_CSS}}</style>
 </head>
 <body>
-<main id="folio-main">
+<main id="pageloom-main">
 ${renderSections(site)}
 </main>
 ${viewCounter ? `<script>${viewCounter.script.code}</script>` : ""}

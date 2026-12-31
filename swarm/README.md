@@ -1,6 +1,6 @@
 # AI users
 
-AI users try Folio the way people would, on your dev server (`http://localhost:3000`) or on your own deployment with `SWARM_BASE_URL`. This folder is not part of the app.
+AI users try Pageloom the way people would, on your dev server (`http://localhost:3000`) or on your own deployment with `SWARM_BASE_URL`. This folder is not part of the app.
 
 Each AI user is a real Chrome browser (Playwright). It looks like normal Chrome, because PostHog ignores browsers it takes for bots. The fast OpenAI model (`gpt-6.1-terra`) does two jobs:
 
@@ -28,7 +28,7 @@ pnpm swarm:types              # type-check this folder
 
 1. A persona, from a persona type that the runner rotates. The model is asked to make each persona clearly different from the others in the run.
 2. A first visit. It comes from a random source: direct, Google, LinkedIn, Reddit or a newsletter `utm_source`.
-3. The user signs up, if they decide to, with `folio-swarm+clerk_test_<run>_<n>@example.com` and the code 424242. Clerk's testing token gets the browser past bot protection. They pay with Stripe's test card only if they decide to.
+3. The user signs up, if they decide to, with `pageloom-swarm+clerk_test_<run>_<n>@example.com` and the code 424242. Clerk's testing token gets the browser past bot protection. They pay with Stripe's test card only if they decide to.
 4. When they end the visit, they say whether they'd come back. If they would, and they signed up, a second visit starts 1–2 minutes later in a fresh browser.
 5. If a published link opens, 1–3 visitors open it, from LinkedIn, GitHub, X, an email `utm_source` or directly, with `?swarm=visitor`.
 

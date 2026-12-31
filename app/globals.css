@@ -12,8 +12,8 @@
 @source not "../*.md";
 
 /*
- * Folio design tokens, from docs/prototype/index.html and docs/prototype/editor.html.
- * Every Folio screen uses these. Portfolios have their own theme (see the site format).
+ * Pageloom design tokens, from docs/prototype/index.html and docs/prototype/editor.html.
+ * Every Pageloom screen uses these. Portfolios have their own theme (see the site format).
  */
 @theme inline {
   --font-sans: var(--font-geist), system-ui, sans-serif;
@@ -90,7 +90,7 @@
 
 @layer components {
   /* Logo mark: green tile with a lime dot */
-  .folio-mark {
+  .pageloom-mark {
     position: relative;
     display: inline-block;
     width: 22px;
@@ -99,7 +99,7 @@
     background: linear-gradient(145deg, #1e8a4a, #0b3a1e);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25);
   }
-  .folio-mark::after {
+  .pageloom-mark::after {
     content: "";
     position: absolute;
     right: 4px;

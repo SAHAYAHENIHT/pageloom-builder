@@ -21,8 +21,8 @@ const newsreader = Newsreader({
 
 export const metadata: Metadata = {
   title: {
-    default: "Folio · Turn your resume into a portfolio",
-    template: "%s · Folio",
+    default: "Pageloom · Turn your resume into a portfolio",
+    template: "%s · Pageloom",
   },
   description:
     "Paste your resume, add your GitHub, and get a designed portfolio in minutes. Change anything by asking or by editing it yourself, then share one link everywhere.",

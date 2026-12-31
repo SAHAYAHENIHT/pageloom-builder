@@ -69,7 +69,7 @@ export function Pricing() {
               $0<small className="ml-1 font-sans text-sm text-muted">forever</small>
             </div>
             <ul className="tick-list mt-0 mb-6 grid list-none gap-2.5 p-0 text-sm">
-              <li>One portfolio at folio.site/you</li>
+              <li>One portfolio at pageloom.site/you</li>
               <li>10 AI edits a month</li>
               <li>Unlimited edits by hand</li>
               <li>Visitor stats for the last 7 days</li>
@@ -95,7 +95,7 @@ export function Pricing() {
             <ul className="tick-list tick-list-pro mt-0 mb-6 grid list-none gap-2.5 p-0 text-sm">
               <li>200 AI edits a month</li>
               <li>Full visitor history, by source</li>
-              <li>Remove the “Made with Folio” badge</li>
+              <li>Remove the “Made with Pageloom” badge</li>
             </ul>
             <Link href="/pricing" className="pill pill-lime mt-auto justify-center">
               Go Pro <span aria-hidden="true">→</span>

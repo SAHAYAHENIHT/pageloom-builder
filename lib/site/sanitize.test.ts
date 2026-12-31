@@ -271,6 +271,6 @@ describe("sanitize: what the editor adds", () => {
   });
 
   it("drops editing attributes if they ever reach a save", () => {
-    expect(clean('<p contenteditable="plaintext-only" spellcheck="true" data-folio-selected="">x</p>')).toBe("<p>x</p>");
+    expect(clean('<p contenteditable="plaintext-only" spellcheck="true" data-pageloom-selected="">x</p>')).toBe("<p>x</p>");
   });
 });

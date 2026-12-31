@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Budget } from "./budget.ts";
 import { askModel } from "./model.ts";
 
-/** The kinds of people Folio is for. The persona type goes into `?swarm=` and onto every event. */
+/** The kinds of people Pageloom is for. The persona type goes into `?swarm=` and onto every event. */
 export const PERSONA_TYPES = [
   "developer",
   "designer",
@@ -19,7 +19,7 @@ export const personaSchema = z.object({
   name: z.string().describe("Full name."),
   persona_type: z.enum(PERSONA_TYPES),
   background: z.string().describe("Who they are, in 2 or 3 sentences: job, place, situation."),
-  goal: z.string().describe("What they want from Folio and why now, in their own terms."),
+  goal: z.string().describe("What they want from Pageloom and why now, in their own terms."),
   materials: z
     .string()
     .describe("What they have to give it: a short resume or a description in their own words, 60 to 250 words, realistic and specific."),
@@ -32,7 +32,7 @@ export const personaSchema = z.object({
 });
 export type Persona = z.infer<typeof personaSchema>;
 
-const INSTRUCTIONS = `You invent realistic people who might try Folio, a website that builds a one-page site (a portfolio, a personal site, a product launch page or a local business page) from a resume or a description, with an AI you can ask for changes. It costs nothing to start; Pro is $9 a month.
+const INSTRUCTIONS = `You invent realistic people who might try Pageloom, a website that builds a one-page site (a portfolio, a personal site, a product launch page or a local business page) from a resume or a description, with an AI you can ask for changes. It costs nothing to start; Pro is $9 a month.
 
 Make each person specific and believable, with their own reasons, limits and quirks. Spread them out: some are impatient, some are thorough, many will never pay for software, a few would happily pay. Don't make everyone enthusiastic about the product. Write the materials the way that person really would.`;
 

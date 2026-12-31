@@ -82,8 +82,8 @@ export function Logo({ className = "", size = 24 }: { className?: string; size?:
       className={`flex items-center gap-[9px] font-serif font-medium tracking-[-0.01em] ${className}`}
       style={{ fontSize: size }}
     >
-      <i className="folio-mark" />
-      Folio
+      <i className="pageloom-mark" />
+      Pageloom
     </span>
   );
 }

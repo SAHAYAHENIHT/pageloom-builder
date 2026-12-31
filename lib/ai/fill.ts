@@ -151,7 +151,7 @@ const planSchema = z.object({
     .describe("One entry for every template section, in the template's order."),
 });
 
-const PLAN_INSTRUCTIONS = `You prepare a website template for its new owner at Folio, a website builder. The template is a finished design. Next, each section will be rewritten for them while its design stays. Read what they wrote and decide what goes where.
+const PLAN_INSTRUCTIONS = `You prepare a website template for its new owner at Pageloom, a website builder. The template is a finished design. Next, each section will be rewritten for them while its design stays. Read what they wrote and decide what goes where.
 
 - The page is about them: a person, a product or a business. Use the template even if it was made for another kind of site, and fit their material into its sections as well as you can.
 - name: as they wrote it. If they gave none and the page is about a person, use the account name you're given.

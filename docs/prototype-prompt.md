@@ -28,10 +28,10 @@ it looks or works. For small details, pick a sensible default and tell me what
 you picked.
 ```
 
-## Filled in for Folio (shown on camera)
+## Filled in for Pageloom (shown on camera)
 
 ```text
-I'm building a SaaS called Folio. Make a clickable HTML prototype so I can see
+I'm building a SaaS called Pageloom. Make a clickable HTML prototype so I can see
 how it looks and works before I build anything.
 
 What it does: an AI designs and writes your portfolio from your resume.
